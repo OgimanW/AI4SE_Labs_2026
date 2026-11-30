@@ -1,0 +1,14 @@
+{
+  "statusLine": {
+    "type": "command",
+    "command": "bash /c/Users/<USER>/.claude/statusline-command.sh",
+    "refreshInterval": 30
+  },
+  "autoUpdatesChannel": "latest",
+  "voice": {
+    "enabled": true,
+    "mode": "hold"
+  },
+  "voiceEnabled": true,
+  "agentPushNotifEnabled": true
+}

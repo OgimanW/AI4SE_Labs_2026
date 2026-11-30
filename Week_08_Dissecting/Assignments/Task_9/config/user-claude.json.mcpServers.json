@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "caveman": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "C:\\Users\\<USER>\\Desktop\\task 8\\task 7\\caveman_mcp.py"
+      ],
+      "env": {}
+    }
+  }
+}

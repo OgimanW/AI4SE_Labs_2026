@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "caveman": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["caveman_mcp.py"]
+    }
+  }
+}
