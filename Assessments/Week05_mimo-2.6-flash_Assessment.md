@@ -1,0 +1,49 @@
+# Assessment by mimo-2.6-flash
+
+## Week 05 Designing — Task 1
+- Awarded: 1.5b out of 1.5b
+- The discussion record (`Teamify – poznámky k architektúre.md` + exported conversation `Teamify_konverzacia.pdf`) opens with a proper structured requirements analysis — a system summary, a user-story-to-domain mapping table (independently cross-checked against the lecturer's `Teamify.txt`: all 31 stories are grouped correctly), architecturally significant properties (runtime role changes, real-time push, cascading deletes) and explicitly listed ambiguities (join-to-team mechanism, last-admin exit, account deletion) — and only then proposes architectures. Three genuinely distinct architectures are covered: A modular monolith, B microservices with an event bus, C serverless/BaaS, differing in where logic runs, how data is partitioned and how real-time delivery works. Trade-offs are real rather than generic (a criteria comparison table plus a pains matrix naming dual-write/outbox, sagas with compensations, stale JWT roles, unreadable security rules, idempotent consumers, `SELECT … FOR UPDATE` last-admin races), and the "one chat message journey" walkthrough makes each architecture's low-level reality concrete. **Praise:** the "Cesta jednej chat správy" section — stepping a single chat message through all three architectures — is an unusually effective, submission-specific device for demonstrating that the low-level consequences were actually understood, not just listed. **Weakness hint:** the markdown is a polished assistant-written summary; the student's own voice appears only in the short Q&A section, so the depth of genuine push-back/dialogue is hard to gauge from the notes alone (the conversation PDF export exists but its text could not be machine-extracted in this grading pass). **Improvement suggestion:** add 2–3 verbatim excerpts of the student's questions/objections, or a small code-level sketch of one pain (e.g., the admin race transaction), to make the "do you actually understand it?" evidence self-contained.
+
+## Week 05 Designing — Task 2
+- Awarded: 1.5b out of 1.5b
+- ADR-001 exists as a final artifact (`ADR-001 Architektúra systému Teamify.pdf`, Claude Doc link recorded), with a conversation record (`Teamify_ADR_konverzacia.pdf`) and notes (`Teamify_ADR_poznamky.md`). The notes show the ADR was inspected against exactly the prompt's questions and iterated several times: a system schema visualization was added because the document was too text-heavy; Kontext/Rozhodnutie/rejection reasons were shortened and Dôsledky converted from two lists into a "Získame / Platíme" table; a glossary was added and then deliberately removed as out-of-genre; a typo fix was handled without overwriting the student's own edit. The ADR structure includes metadata, context, decision, an A/B/C comparison table with rejection reasons (comparison/scoring), consequences table and a risks/mitigations table — corroborated independently by the feedback list that shaped the Task 3 template (`references/priklad-teamify.md:33-38`). **Praise:** the editorial judgment to strip the glossary out of the ADR and keep term explanations in the chat shows a mature understanding of what an ADR is for, and that lesson was productively fossilized into the reusable template. **Weakness hint:** the notes record only change summaries rather than the back-and-forth, and the comparison remains qualitative — there is no weighted scoring, so "why A won" rests on prose judgment rather than an auditable decision matrix; the record also stops at status "Navrhnuté" with no evidence of the team-review loop. **Improvement suggestion:** add a weighted decision matrix (criteria × weights × 1–5 scores for A/B/C) and log each revision with a short before/after excerpt or timestamp so the iteration is verifiable from the submission itself.
+
+## Week 05 Designing — Task 3
+- Awarded: 2b out of 2b
+- The skill was clearly built from inspecting the Task 1/2 recordings: `SKILL.md` has proper frontmatter with trigger phrasing, encodes the full workflow as seven gated phases (requirements summary → three architectures → follow-up questions → one-action diagram → pains/trade-offs → recommendation → ADR), and — best of all — captures meta-lessons from the actual sessions (create the promised notes doc immediately or don't promise it, explain jargon at first use, no wall of text, stop and wait after each phase). It ships as a packaged `architektura-adr.skill` plus `references/adr-sablona.md` (normative ADR template with an explicit "does not belong here" list) and `references/priklad-teamify.md` (calibration example, explicitly marked "do not copy to another assignment"). A new-session run produced `ADR-002 Architektúra systému Teamify.pdf`, and the comparison report `Porovnanie ADR-001 vs ADR-002 (Teamify).pdf` compares the pre-skill and post-skill artifacts as required. **Praise:** separating a normative template from a calibration example, and baking the student's own negative feedback ("a notes doc was promised and never created") into the skill's rules, is exactly the reflective harvesting Task 3 is meant to produce — few submissions encode failure lessons, not just happy paths. **Weakness hint:** the report's title suggests it primarily compares the two ADR artifacts; it is not evident (the PDF text could not be machine-extracted in this pass) that it answers the prompt's process questions — was Task 1 *and* Task 2 redone, and was it measurably *faster* — and the skill hardcodes one named learner and Teamify-specific examples, limiting transfer. **Improvement suggestion:** extend the report with concrete process metrics (turn counts, wall-clock time, number of revision cycles before vs. after) and a rerun of Task 1 alongside Task 2; parameterize the learner identity and move Teamify-specific content fully into `references/` so the skill generalizes to the other assignment briefs.
+
+| Task | IS_MET | POINTS | COMMENTARY |
+|---|---|---|---|
+| Task 1 — Architecture discussion with ≥3 different architectures, trade-offs, and low-level implementation pain points | YES | 1.5 | |
+| Task 2 — ADR created, iterated, and inspected, with conversation record | YES | 1.5 | |
+| Task 3 — Skill created and used to reproduce tasks, with a comparison report | YES | 2 | |
+
+### Evidence for each met requirement
+
+**Task 1** - `Tasks/OUTPUT/Task 1/Teamify – poznámky k architektúre.md:29` / `:37` / `:45` — sections "A: Modulárny monolit", "B: Mikroslužby s event busom", "C: Serverless / Backend-as-a-Service" — three architecturally distinct proposals, each with Výhody/Nevýhody/Náročné časti, satisfying the ≥3-architectures requirement.
+
+**Task 1** - `Tasks/OUTPUT/Task 1/Teamify – poznámky k architektúre.md:57-64` — six-criteria comparison table (development speed, scaling, data consistency, real-time, operational cost, main risk) across A/B/C — concrete trade-off analysis, not generic pros/cons.
+
+**Task 1** - `Tasks/OUTPUT/Task 1/Teamify – poznámky k architektúre.md:93-99` — pains/trade-offs matrix naming outbox dual-write, sagas, stale JWT roles, idempotent consumers, `SELECT … FOR UPDATE` admin races, NoSQL subcollection deletion — genuine low-level implementation pain points.
+
+**Task 1** - `Tasks/OUTPUT/Task 1/Teamify – poznámky k architektúre.md:9-27` — structured requirements preface: system summary, user-story mapping table (verified against `Tasks/data/Teamify.txt`, 31 stories), architecturally significant properties and listed ambiguities — discussion correctly prefaced with requirements analysis.
+
+**Task 1** - `Tasks/OUTPUT/Task 1/Teamify_konverzacia.pdf` — exported conversation record with coding assistant, as required by the Task 1 OUTPUT.
+
+**Task 2** - `Tasks/OUTPUT/Task 2/Teamify_ADR_poznamky.md:11` — Claude Doc "ADR-001: Architektúra systému Teamify" (artifact link) plus final export `Tasks/OUTPUT/Task 2/ADR-001 Architektúra systému Teamify.pdf` — the ADR was created.
+
+**Task 2** - `Tasks/OUTPUT/Task 2/Teamify_ADR_poznamky.md:24-29` — four distinct feedback-driven revisions (add schema visualization, shorten sections and table-ify Dôsledky, add-then-remove glossary, typo fix) — inspected and modified multiple times as the prompt requires.
+
+**Task 2** - `Tasks/OUTPUT/Task 2/Teamify_ADR_poznamky.md:19-21` — "Zvažované možnosti: porovnávacia tabuľka A / B / C, dôvody zamietnutia B a C" and "Dôsledky: tabuľka Získame / Platíme" plus a risks/mitigations table — the ADR includes comparison/scoring content.
+
+**Task 2** - `Tasks/OUTPUT/Task 2/Teamify_ADR_konverzacia.pdf` — exported conversation record for the ADR session, as required by the Task 2 OUTPUT.
+
+**Task 3** - `Tasks/OUTPUT/Task 3/SKILL.md:1-4` — frontmatter with name/description and trigger phrases; `:10` phase-gated, user-paced workflow; `:83-93` ADR phase referencing the template — a complete skill capturing the Task 1 + Task 2 workflow.
+
+**Task 3** - `Tasks/OUTPUT/Task 3/architektura-adr.skill` (packaged skill) with `references/adr-sablona.md` and `references/priklad-teamify.md` — the skill was packaged for the codebase with a normative template and a calibration example derived from the recorded sessions.
+
+**Task 3** - `Tasks/OUTPUT/Task 3/ADR-002 Architektúra systému Teamify.pdf` — a new ADR produced in a new session using the skill, demonstrating the skill was actually used to reproduce the tasks.
+
+**Task 3** - `Tasks/OUTPUT/Task 3/Porovnanie ADR-001 vs ADR-002 (Teamify).pdf` — comparison report of the pre-skill (ADR-001) and post-skill (ADR-002) runs, as required by the Task 3 OUTPUT.
+
+<!-- Verification caveat: conversation records and final ADR/report deliverables are PDF exports whose text could not be machine-extracted by this model during grading; their claims were assessed via the accompanying markdown notes, the skill files, and independent cross-checks against the lecturer-provided requirements file. -->
