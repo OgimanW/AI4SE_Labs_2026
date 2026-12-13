@@ -61,3 +61,31 @@
 ## Task 3
 - Awarded: 2b
 - Commentary: I see the skill came with tradeoffs for you - some aspects better, some worse; you can try to mitigate this by refining the skill; your table marks some improvement in speed, but you rule that is not better in this case; in general, once you have navigated through a difficult conversation with your harness about a problem, or it performed a task really good, you can persist a recipe how to do this again in a skill, and when you perform similar task, it should be performed with more autonomy and require you to type less complicated prompts - of course, results differ across tasks; the Lukas-oriented quality of the skill is certainly intriguing, I wonder how that influenced the skill; maybe adding some quality gates or checklist at the end might somewhat improve its behavior; the habit of storing completed (complex) tasks/sessions as skills and reusing them can help you create your own personal toolbox you can rely on
+
+# Week 06 Implementation
+- Awarded: 5.75b out of 5b
+- Commentary: Breakdown below
+
+## Task 1
+- Awarded: 0.5b
+- Commentary: CLI commands are the most reasonable option here, so nice; nice touch about the .git cleanup
+
+## Task 2
+- Awarded: 1b
+- Commentary: great choice with AST-aware chunking with size-based fallback; cool that you preface this with target repository analysis; nice that you enable processing also non-code files; there is a tradeoff when using whitelist of extensions - you might lose important files in a different repository, however, this also partially works as a safeguard - you know exactly what files you are processing and can set safety measurements accordingly
+
+## Task 3
+- Awarded: 1.75b
+- Commentary: great that you use and embedding model (you are correct that a big code-oriented model would be an overkill for the scope of this assignment); TF-IDF with SVD on itself would not be much, but as a fallback it is cool - be aware that whenever you compute cosine or any other similarity, both embeddings must have been produced by the same embedder - if the database was created while being online (with embedder model) and then you made an offline request (fallback to TF-IDF), the result of cosine similarity would be basically a random number; however if you kept two instances of database (one made with embedder, the other with TF-IDF), and upon receiving a request you lookup similar vectors in a database corresponding to the way the vector you are currently working with was made, then this would be fine; cool that you made comparison of retrieval strategies
+
+## Task 4
+- Awarded: 0.5b
+- Commentary: cosine for vector similarity is the default, but usually also the best, so nice; nice addition with filtering and ranking
+
+## Task 5
+- Awarded: 1b
+- Commentary: great that your setup worked for most cases; great that you identify the failing cases and the cause of that; you are absolutely right that semantic similarity for this case does not necessarilly guarantee that you'll have access to dependences (which can be looked up deterministically); great catch about the code vs. description contradiction
+
+## Bonus 1
+- Awarded: 1b
+- Commentary: you nicely employ the lessons learnt into the pipeline; great that it features a repair loop; I would argue that semantic similarity-based retrieved would work nicely as an addition to deterministic retrieval - e.g. to capture repository-level consistency, or non-obvious information
