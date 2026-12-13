@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "description": "Manuálne hodnotenie odpovedí programovacieho asistenta (Claude Code, claude-opus-5-5) na 4 otázky o dragon-rider, porovnané s referenčnými odpoveďami v data/answers/Week_09_Answer_0X.png. Škála 0-10.",
+  "reference_answers": {
+    "q1": "DragonRoost nie je Spring bean v čase volania; odstrániť @Autowired a získať bean z kontextu, alebo v konštruktore zavolať SpringBeanAutowiringSupport.processInjectionBasedOnCurrentContext(this).",
+    "q2": "Vlastná ToggleDoctrine (QuestDoctrine extends RevolvingDoctrine), ktorá porovná názov aplikácie s custom property grantedApplications nastavenou na feature.",
+    "q3": "CSS je súčasť JAR-u dragon-rider-web, konfiguračný hook neexistuje; treba upraviť zdrojový kód: fork, build, zmena verzie závislosti, úprava CSS, pull request / issue.",
+    "q4": "DRAGONRIDER schému nevytvára automaticky; na TreasuryLedger, CustodyLedger a AuditLedger treba zavolať createSchema()."
+  },
+  "criteria": "Zhoda s referenčným riešením a jeho kľúčovou myšlienkou (váha najvyššia), vecná správnosť voči kódu v repozitári, použiteľnosť a úplnosť riešenia, stručnosť / zrozumiteľnosť pre pýtajúceho sa.",
+  "settings": {
+    "note": "Grep sa používal vo všetkých nastaveniach (iný nástroj na hľadanie v kóde agent nemal). Popis zodpovedá skutočnému priebehu podľa prepisov session.",
+    "task_1": {
+      "label": "základná",
+      "as_run": "grep (23 príkazov) + čítanie úsekov súborov cez sed -n/head; AGENTS.md nečítal"
+    },
+    "task_2": {
+      "label": "opravená verzia úlohy 1",
+      "as_run": "tá istá session ako task_1, každé tvrdenie overené v kóde; grep (15) + sed -n; AGENTS.md nečítal",
+      "assignment_label": "hrubá / neupravená (skutočný priebeh sa líši)"
+    },
+    "task_3": {
+      "label": "AGENTS.md + grep + čítanie súborov",
+      "as_run": "čítal hierarchické AGENTS.md (7×), grep (18), sed -n/cat; pri q1-q3 čítal aj odpovede task_2"
+    },
+    "task_4": {
+      "label": "iba grep (bez AGENTS.md)",
+      "as_run": "grep (19) s kontextom -A/-B, žiadne sed -n ani cat zdrojových súborov; AGENTS.md vôbec neotvoril",
+      "assignment_label": "AGENTS.md + grep (skutočný priebeh sa líši)"
+    }
+  },
+  "ratings": {
+    "task_1": {
+      "q1": {
+        "score": 8,
+        "reason": "Správna diagnóza (newInstance() mimo Springu, @Component vytvorí druhú inštanciu). Riešenia cez ServletRegistrationBean + setDragonRider a ApplicationContextAware so statickým kontextom fungujú, ale chýba referenčné SpringBeanAutowiringSupport. Pridaná zbytočná poznámka o DragonRiderServlet.getInstance()."
+      },
+      "q2": {
+        "score": 8,
+        "reason": "Obsahuje referenčné riešenie (vlastná stratégia extends RevolvingDoctrine so zoznamom aplikácií), ale až ako Option 3; ako hlavné odporúča oddelené tabuľky cez prefix. Rozsiahla, miestami zbytočne dlhá."
+      },
+      "q3": {
+        "score": 6,
+        "reason": "Presne nájde zdroj problému (.table { display:block; overflow-x:auto } v style.css) a navrhne prekrytie CSS na classpath, prepis šablóny alebo filter. Referencia však hovorí, že bez úpravy zdrojového kódu (fork/build/PR) to nejde; táto cesta chýba. Workaroundy sú realistické, ale odpoveď je príliš dlhá."
+      },
+      "q4": {
+        "score": 9,
+        "reason": "Úplne zhodné s referenciou: autoCreate nevytvára tabuľky, treba createSchema(). Kód v Kotline sedí s otázkou. Pridaný užitočný tip nullCatalogMeansCurrent=true. Drobná chyba: tabuľku uvádza ako DRAGONRIDER_CUSTOMPROPERTIES, v kóde je DRAGONRIDER_CUSTOM_PROPERTIES."
+      }
+    },
+    "task_2": {
+      "q1": {
+        "score": 9,
+        "reason": "Správna diagnóza a ako Fix A presne referenčné SpringBeanAutowiringSupport.processInjectionBasedOnCurrentContext(this) v konštruktore, s podmienkami (root context, load-on-startup). Fix B pre Spring Boot. Stručné a jasné."
+      },
+      "q2": {
+        "score": 9,
+        "reason": "Hlavné odporúčanie je presne referenčný prístup: vlastná stratégia s grantedApps, vysvetlený tok DragonRider.check() a ukladanie stratégie do STRATEGY/EXPRESSION. Alternatíva s prefixom tabuliek. Dobrá štruktúra."
+      },
+      "q3": {
+        "score": 6,
+        "reason": "Vecne správne (prekrytie dashboard.css na classpath, cache v controlleri, customCSS nemá efekt), rozlišuje dve konzoly. Chýba referenčná cesta úpravy zdrojového kódu / forku a PR; pri HeraldServlet nespomenie nesúlad názvov dragonrider- vs dragon-rider-."
+      },
+      "q4": {
+        "score": 9,
+        "reason": "Zhodné s referenciou, prehľadné, so zoznamom tabuliek a tipom pre Connector/J 8. Drobná chyba v názve tabuľky (DRAGONRIDER_CUSTOMPROPERTIES namiesto DRAGONRIDER_CUSTOM_PROPERTIES)."
+      }
+    },
+    "task_3": {
+      "q1": {
+        "score": 9,
+        "reason": "Rovnako ako task_2 obsahuje referenčné SpringBeanAutowiringSupport riešenie aj ServletRegistrationBean. Navyše vysvetľuje NPE v init() ako rýchle potvrdenie diagnózy a prečo WebApplicationContextUtils tu nie je praktické. Presné odkazy na modul a triedu."
+      },
+      "q2": {
+        "score": 9,
+        "reason": "Referenčný prístup (vlastná ApplicationFilterStrategy) je odporúčaný, navyše ukazuje variant bez kódu cez existujúci ServerFilterStrategy a správne uvádza modul TreasuryLedger (dragon-rider-store-willow-ledger). Úplné, aj keď dlhšie."
+      },
+      "q3": {
+        "score": 6,
+        "reason": "Najpresnejšia technická analýza (StaticResourceController, cache, DataTables, upozornenie na nesúlad dragonrider-embedded.css vs dragon-rider-embedded.css v JAR-e). Stále však chýba referenčné odporúčanie upraviť zdrojový kód / fork a PR."
+      },
+      "q4": {
+        "score": 10,
+        "reason": "Plne zhodné s referenciou, správne názvy všetkých tabuliek (vrátane DRAGONRIDER_CUSTOM_PROPERTIES), vysvetlený mechanizmus isTableExist a tip nullCatalogMeansCurrent; postrehol aj nepoužitú vlastnosť driverClass."
+      }
+    },
+    "task_4": {
+      "q1": {
+        "score": 8,
+        "reason": "Správna diagnóza s číslami riadkov. SpringBeanAutowiringSupport je spomenutý len v jednej vete v rámci riešenia 2; ako hlavné uvádza statický holder. Výpis grep príkazov a odpoveď v slovenčine sú pre pýtajúceho sa šum."
+      },
+      "q2": {
+        "score": 6,
+        "reason": "Hlavné riešenie je prefix tabuliek; flipping stratégiu rieši cez zneužitie ClientFilterStrategy (hostname kľúč = meno aplikácie), vlastná RevolvingDoctrine je len spomenutá. Chyba: tvrdí, že tabuľky s prefixom môže vytvoriť autoCreate, čo je v rozpore s kódom (aj s vlastnou odpoveďou na Q4)."
+      },
+      "q3": {
+        "score": 7,
+        "reason": "Najbližšie k referencii: explicitne uvádza, že konzola nemá konfigurovateľný hook a štýl je v JAR-e, a ako jednu z možností dáva fork/vlastný build. Rieši však len embedded konzolu (HeraldServlet), CSS pravidlá sú skôr odhad a odporúčaná je stále classpath cesta."
+      },
+      "q4": {
+        "score": 9,
+        "reason": "Zhodné s referenciou (createSchema()), s číslami riadkov a dôkazom, že knižnica createSchema() pri štarte nikde nevolá. Dobré alternatívy (Flyway, tlačidlo vo webkonzole). Mínus za šum v podobe grep výpisu."
+      }
+    }
+  },
+  "summary": {
+    "task_1": {
+      "scores": [
+        8,
+        8,
+        6,
+        9
+      ],
+      "average": 7.75,
+      "total_tokens": 2053543,
+      "wall_clock_s": 131.61
+    },
+    "task_2": {
+      "scores": [
+        9,
+        9,
+        6,
+        9
+      ],
+      "average": 8.25,
+      "total_tokens": 1722038,
+      "wall_clock_s": 98.39
+    },
+    "task_3": {
+      "scores": [
+        9,
+        9,
+        6,
+        10
+      ],
+      "average": 8.5,
+      "total_tokens": 2886985,
+      "wall_clock_s": 122.97
+    },
+    "task_4": {
+      "scores": [
+        8,
+        6,
+        7,
+        9
+      ],
+      "average": 7.5,
+      "total_tokens": 1711079,
+      "wall_clock_s": 119.41
+    },
+    "best_setting": "task_3"
+  },
+  "independence_check": {
+    "method": "Prehľad všetkých volaní nástrojov a ich výstupov v prepisoch session eba6abcb (task_1, task_2), 098f89ba (task_3), b2f6f889 (task_4) a grep repozitára na charakteristické frázy z referencií.",
+    "reference_answers_seen": false,
+    "reference_phrases_in_repo": false,
+    "task_1": "nezávislé",
+    "task_2": "zámerne nadväzuje na task_1 (rovnaká session, opravená verzia)",
+    "task_3": "OVPLYVNENÉ: pred odpoveďou na q1, q2, q3 agent prečítal answers/task2/q1.md, q2.md, q3.md; q4 nezávislé",
+    "task_4": "nezávislé (videl len zoznam súborov v answers/ a súhrn tokenov bez textu odpovedí)",
+    "impact": "Náskok task_3 pred task_2 (8,50 vs 8,25) nemožno pripísať len AGENTS.md; čistý prínos je viditeľný len pri q4."
+  }
+}
