@@ -89,3 +89,37 @@
 ## Bonus 1
 - Awarded: 1b
 - Commentary: you nicely employ the lessons learnt into the pipeline; great that it features a repair loop; I would argue that semantic similarity-based retrieved would work nicely as an addition to deterministic retrieval - e.g. to capture repository-level consistency, or non-obvious information
+
+# Week 08 Dissecting
+- Awarded: 5b out of 5b
+- Commentary: task 1 -claude.md is a good option, note that output styles feature also works, alternatively system prompt can also be modified (claude --append-system-prompt) or fully replaced (claude --system-prompt) via CLI (or so I read it); task4 - I also found https://github.com/anthropics/claude-code/issues/27359 but perhaps overkill for this lab - a custom agent is a good option, nice that to see caveman; task 5 - nice to see a skill with code; task 6 - finally a good read in an assignment, also nice catch about subagents respecting claude.md - perhaps an expected behavior, right?; I know the content is AI-generated (eww) but for future iterations of the course I will require assignments to be thematically flavoured because this was refreshing
+
+## Task 1 - System prompt
+- Awarded: 0.5b
+
+## Task 2 - Slash command
+- Awarded: 0.5b
+
+## Task 3 - AGENTS.md
+- Awarded: 0.5b
+
+## Task 4 - Profile / mode
+- Awarded: 0.5b
+
+## Task 5 - Skill
+- Awarded: 0.5b
+
+## Task 6 - Subagents
+- Awarded: 0.5b
+
+## Task 7 - MCP tools
+- Awarded: 0.5b
+
+## Task 8 - Rules
+- Awarded: 0.5b
+
+## Task 9 - Stored configuration
+- Awarded: 1b
+
+## Task 10 - Bonus: typical LLM workflow
+- Awarded: 0b
